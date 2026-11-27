@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文拼音注音排版工具 | Chinese Pinyin Typesetting</title>
+<meta name="description" content="开源中文拼音注音排版工具与 AI Agent Skill：为古诗、课文、儿歌和短文自动标注带声调的汉语拼音，生成适合小学生阅读、背诵、默写及 A4 打印的 HTML 文档，可导出 PDF。">
+<link rel="canonical" href="https://chenzhutao.github.io/chinese-pinyin-typesetting/">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#24313b;background:#f8fafb;font:16px/1.8 system-ui,-apple-system,"Microsoft YaHei",sans-serif}main{max-width:960px;margin:auto;padding:48px 24px}h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:0 0 12px}h2{font-size:24px;margin:36px 0 12px}a{color:#075d93;text-underline-offset:3px}p{margin:12px 0}.sub{color:#53616b}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.actions a{border:1px solid #075d93;border-radius:8px;padding:8px 16px;text-decoration:none}.actions a:first-child{background:#075d93;color:white}.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}.example{display:block;background:white;border:1px solid #dce2e7;border-radius:10px;overflow:hidden}.example img{display:block;width:100%;height:auto}.example span{display:block;padding:10px 14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e9eef2;padding:16px;border-radius:8px;font:14px/1.7 monospace}footer{margin-top:40px;border-top:1px solid #dce2e7;padding-top:16px;color:#53616b}ruby rt{font-size:.6em}.sample{font-size:30px;background:white;border:1px solid #dce2e7;padding:20px;border-radius:10px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>中文拼音注音排版工具</h1>
+<p class="sub" lang="en">Chinese Pinyin Typesetting · Open-source AI Agent Skill</p>
+<p>把古诗、儿歌、课文和短文变成适合小学生阅读、朗诵、背诵和打印的拼音注音文档。每个汉字上方自动标注带声调的汉语拼音，支持常见多音字处理、教材风格排版、A4 打印和 PDF 导出。</p>
+<div class="actions"><a href="https://github.com/chenzhutao/chinese-pinyin-typesetting">GitHub 源代码与使用说明</a><a href="https://github.com/chenzhutao/chinese-pinyin-typesetting/archive/refs/heads/main.zip">下载项目 ZIP</a><a href="https://github.com/chenzhutao/chinese-pinyin-typesetting/blob/main/README_EN.md" lang="en">English documentation</a></div>
+</header>
+<section><h2>汉字上方标注拼音</h2><div class="sample"><ruby>床<rt>chuáng</rt></ruby><ruby>前<rt>qián</rt></ruby><ruby>明<rt>míng</rt></ruby><ruby>月<rt>yuè</rt></ruby><ruby>光<rt>guāng</rt></ruby></div>
+<p>适用于古诗注音、课文注音、儿童阅读、看拼音写汉字、田字格默写和声调练习。可按纸张大小、方向、单双栏及目标页数调整版面。</p></section>
+<section><h2>在线查看排版示例</h2><div class="examples">
+<a class="example" href="examples/1_jingyesi_poem.html"><img src="assets/previews/poem.png" alt="静夜思古诗拼音注音排版示例" loading="lazy"><span>古诗注音：《静夜思》</span></a>
+<a class="example" href="examples/6_duanwen_reading.html"><img src="assets/previews/reading.png" alt="小学课文汉语拼音阅读排版示例" loading="lazy"><span>课文阅读注音</span></a>
+<a class="example" href="examples/11_duanwen_twocol.html"><img src="assets/previews/columns.png" alt="A4 双栏拼音阅读排版示例" loading="lazy"><span>双栏阅读</span></a>
+<a class="example" href="examples/9_jingyesi_wshanzi.html"><img src="assets/previews/worksheet.png" alt="田字格汉字默写练习排版示例" loading="lazy"><span>田字格默写练习</span></a>
+</div><p><a href="examples/2_chunxiao_poem.html">《春晓》注音示例</a> · <a href="examples/5_shanxing_worksheet.html">看拼音写汉字</a> · <a href="examples/8_chunxiao_blankpy.html">标调练习</a></p></section>
+<section><h2>如何使用</h2><p>这是一个可供 AI Agent 调用的开源 Skill，也可以直接通过 Python 3.10 或更高版本运行。拼音引擎内置，无需另行安装 Python 依赖。此网页用于介绍项目与预览排版效果，并非在线生成器。</p><p>将项目放入支持本地 Python 执行的 Agent 的 Skills 目录，参考 <a href="https://github.com/chenzhutao/chinese-pinyin-typesetting/blob/main/SKILL.md">SKILL.md</a>。也可以在项目目录运行：</p>
+<pre><code>python scripts/generate.py --text "床前明月光，疑是地上霜。" --out poem.html</code></pre>
+<p>生成的 HTML 可以使用浏览器阅读、打印或另存为 PDF。自动注音可能出现多音字、生僻字及古诗异读错误，建议核对后使用。</p></section>
+<section lang="en"><h2>Chinese Pinyin Typesetting for Chinese learning</h2><p>Generate printable Chinese reading materials with tone-marked Hanyu Pinyin above each character. The project supports classical poems, reading passages, handwriting worksheets, A4 layouts and optional PDF export. Use it as an AI Agent skill or a local Python command-line tool.</p><p><a href="https://github.com/chenzhutao/chinese-pinyin-typesetting/blob/main/README_EN.md">Read the English documentation</a>.</p></section>
+<footer>Open source · <a href="https://github.com/chenzhutao/chinese-pinyin-typesetting/blob/main/LICENSE">MIT License</a> · <a href="https://github.com/chenzhutao/chinese-pinyin-typesetting">GitHub repository</a></footer>
+</main>
+</body>
+</html>
